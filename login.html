@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل الدخول - الدوري 16</title>
+<style>
+body { margin:0; font-family:Arial; background: linear-gradient(to bottom, #0b1a2b, #000814); color:#fff; text-align:center; }
+a { color:#00ccff; margin:0 10px; text-decoration:none; }
+.card { background: rgba(255,255,255,0.1); padding:20px; margin:20px auto; border-radius:15px; max-width:500px; }
+
+.button { display:inline-block; padding:10px 20px; border:none; border-radius:8px; background:#004080; color:#fff; cursor:pointer; text-decoration:none; font-size:16px; }
+.button:hover { background:#003366; }
+
+/* عداد الزوار */
+#visitorWrapper {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.circle {
+    width: 80px;
+    height: 80px;
+    background: rgba(0,0,0,0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    box-shadow:0 0 12px rgba(0,0,0,0.7);
+}
+
+.visitor-icon { font-size:36px; }
+.visitor-number { font-size:28px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h1>تسجيل الدخول للدوري الـ16</h1>
+
+<a href="index.html">الرئيسية</a> |
+<a href="login.html">تسجيل الدخول</a>
+
+<div class="card">
+<h2>نموذج التسجيل/الاستبيان</h2>
+<p>اضغط على الزر للتسجيل، وسيتم حفظ بياناتك تلقائياً:</p>
+<a class="button" href="https://forms.gle/NmGVLwpiATErr97E6" target="_blank">سجل بياناتك الآن</a>
+</div>
+
+<!-- عداد الزوار -->
+<div id="visitorWrapper">
+    <div class="circle"><span class="visitor-icon">👤</span></div>
+    <div class="circle"><span class="visitor-number">0</span></div>
+</div>
+
+<script>
+// عداد الزوار الحقيقي
+fetch("https://api.countapi.xyz/hit/taibah-sports-hall/visits")
+.then(res => res.json())
+.then(data => {
+    document.querySelector(".visitor-number").textContent = data.value;
+});
+</script>
+
+</body>
+</html>

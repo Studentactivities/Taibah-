@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الصالة الطلابية - الرئيسية</title>
+<style>
+body { margin:0; font-family:Arial; background: linear-gradient(to bottom, #0b1a2b, #000814); color:#fff; text-align:center; }
+a { color:#00ccff; margin:0 10px; text-decoration:none; }
+.card { background: rgba(255,255,255,0.1); padding:20px; margin:20px auto; border-radius:15px; max-width:500px; }
+
+.images-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.images-container .image-card {
+    width: 200px;
+    margin: 10px;
+    text-align: center;
+}
+
+.images-container img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid #00ccff;
+    margin-top: 5px;
+}
+
+/* عداد الزوار */
+#visitorWrapper {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.circle {
+    width: 80px;
+    height: 80px;
+    background: rgba(0,0,0,0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(0,0,0,0.7);
+}
+
+.visitor-icon { font-size: 36px; }
+.visitor-number { font-size: 28px; font-weight: bold; }
+
+.button { display:inline-block; padding:10px 20px; border:none; border-radius:8px; background:#004080; color:#fff; cursor:pointer; text-decoration:none; font-size:16px; }
+.button:hover { background:#003366; }
+</style>
+</head>
+<body>
+
+<h1>أهلاً بكم في الصالة الطلابية</h1>
+
+<a href="index.html">الرئيسية</a> |
+<a href="login.html">تسجيل الدخول</a>
+
+<div class="card">
+<h2>مواعيد الصالة</h2>
+<p>الاثنين والأربعاء</p>
+<p>من 8 صباحاً حتى 2 مساءً</p>
+</div>
+
+<!-- زر التسجيل -->
+<div class="card">
+<h2>التسجيل للدوري الـ16</h2>
+<p>اضغط على الزر للتسجيل، وسيتم حفظ بياناتك تلقائياً:</p>
+<a class="button" href="https://forms.gle/NmGVLwpiATErr97E6" target="_blank">سجل بياناتك الآن</a>
+</div>
+
+<!-- QR Code للدخول السريع على نفس الصفحة -->
+<div class="card">
+<h2>الدخول السريع للموقع</h2>
+<p>امسح QR Code للوصول مباشرة للصفحة:</p>
+<img src="qr-code.png" alt="QR Code الموقع" style="width:200px;">
+</div>
+
+<!-- قسم الصور -->
+<div class="images-container">
+    <div class="image-card">
+        <p>طاوله البلياردو</p>
+        <img src="billiard.jpg" alt="طاوله البلياردو">
+    </div>
+    <div class="image-card">
+        <p>طاوله هوكي اليد</p>
+        <img src="hockey.jpg" alt="طاوله هوكي اليد">
+    </div>
+    <div class="image-card">
+        <p>سوني فايق</p>
+        <img src="sony.jpg" alt="سوني فايق">
+    </div>
+    <div class="image-card">
+        <p>شطرنج</p>
+        <img src="chess.jpg" alt="شطرنج">
+    </div>
+</div>
+
+<!-- عداد الزوار -->
+<div id="visitorWrapper">
+    <div class="circle"><span class="visitor-icon">👤</span></div>
+    <div class="circle"><span class="visitor-number">0</span></div>
+</div>
+
+<script>
+fetch("https://api.countapi.xyz/hit/taibah-sports-hall/visits")
+.then(res => res.json())
+.then(data => {
+    document.querySelector(".visitor-number").textContent = data.value;
+});
+</script>
+
+</body>
+</html>
